@@ -1,0 +1,47 @@
+<h2>Eine Sammlung kleiner Kommandozeilen-Werkzeuge zur Vereinfachung häufiger Konfigurationsaufgaben unter Gentoo Linux
+</h2>
+<p>Diese Tools sind in <strong>C#</strong> geschrieben und für die Ausführung direkt im <strong>Terminal</strong>
+    gedacht. Sie sollen typische Anpassungen im Portage-System vereinfachen und beschleunigen.</p>
+<hr>
+<h3>Enthaltene Werkzeuge</h3>
+<p><strong>addkeyword</strong><br>Fügt einen neuen Eintrag in <code
+        style="background-color: #f2f2f2; color: #333; padding: 2px 4px; border-radius: 3px;">/etc/portage/package.accept_keywords</code>
+    hinzu oder aktualisiert einen bestehenden.<br>Damit lässt sich festlegen, welche Paketversionen installiert werden
+    dürfen.</p>
+<p><strong>Verwendung:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">addkeyword</span> <span class="hljs-string">"paket"</span> <span class="hljs-string">"keyword"</span> <span class="hljs-string">"dateiname"</span></code></pre>
+<p><strong>Beispiel:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">addkeyword</span> <span class="hljs-string">"app-editors/vim"</span> <span class="hljs-string">"~amd64"</span> <span class="hljs-string">"vim"</span></code></pre>
+<hr>
+<p><strong>addlicense</strong><br>Ermöglicht das Hinzufügen einer Lizenz zu <code
+        style="background-color: #f2f2f2; color: #333; padding: 2px 4px; border-radius: 3px;">/etc/portage/package.license</code>.<br>So
+    kann man gezielt Pakete mit bestimmten Lizenzbedingungen installieren.</p>
+<p><strong>Verwendung:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">addlicense</span> <span class="hljs-string">"paket"</span> <span class="hljs-string">"lizenz"</span></code></pre>
+<p><strong>Beispiel:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">addlicense</span> <span class="hljs-string">"sys-kernel/linux-firmware"</span> <span class="hljs-string">"linux-fw-redistributable no-source-code"</span></code></pre>
+<hr>
+<p><strong>addunmask</strong><br>Hebt die Maskierung einer bestimmten Paketversion auf, indem ein Eintrag in <code
+        style="background-color: #f2f2f2; color: #333; padding: 2px 4px; border-radius: 3px;">/etc/portage/package.unmask</code>
+    erstellt wird.</p>
+<p><strong>Verwendung:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">addunmask</span> <span class="hljs-string">"paket"</span> <span class="hljs-string">"dateiname"</span></code></pre>
+<p><strong>Beispiel:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">addunmask</span> <span class="hljs-string">"&gt;=dev-lang/rust-1.79"</span> <span class="hljs-string">"rust"</span></code></pre>
+<hr>
+<h3>Erstellen der Tools</h3>
+<p>Das Projekt enthält ein Skript <strong><code
+            style="background-color: #f2f2f2; color: #333; padding: 2px 4px; border-radius: 3px;">publish.sh</code></strong>,
+    das alle Werkzeuge automatisch kompiliert.<br>Es erstellt <strong>eigenständig lauffähige Linux-Executables</strong>
+    (self-contained builds).</p>
+<p><strong>Bauen der Tools:</strong></p>
+<pre><code style="display: block; background-color: #e8e8e8; color: #000; padding: 1em; border-radius: 5px;"><span class="hljs-attribute">sh</span> publish.sh</code></pre>
+<p>Die fertigen Programme befinden sich anschließend im jeweiligen Verzeichnis<br><code
+        style="background-color: #f2f2f2; color: #333; padding: 2px 4px; border-radius: 3px;">bin/Release/net8.0/linux-x64/publish/</code>.<br>Für
+    den praktischen Einsatz können sie z. B. nach <code
+        style="background-color: #f2f2f2; color: #333; padding: 2px 4px; border-radius: 3px;">/usr/local/bin</code>
+    kopiert werden.</p>
+<hr>
+<h3>Helpers-Bibliothek</h3>
+<p>Das Projekt enthält außerdem eine <strong>Helpers-Klassenbibliothek</strong>,<br>die von allen Tools gemeinsam
+    genutzte Funktionen bereitstellt – etwa Datei-Ein- und Ausgabeoperationen.</p>
