@@ -24,6 +24,12 @@ The following utilities are part of this collection:
     *   **Usage:** `addunmask "package" "filename"`
     *   **Example:** `addunmask ">=dev-lang/rust-1.79" "rust"`
 
+4.  **`nfocleaner`**
+    This tool converts NFO files to clean UTF-8 text by removing control characters and replacing unsupported symbols.
+
+    *   **Usage:** `nfocleaner "/path/to/file.nfo" ["/path/to/output.txt"]`
+    *   **Example:** `nfocleaner "/home/user/download/info.nfo"`
+
 ## Building the Tools
 
 The project includes a `publish.sh` script to build all utilities. The script compiles the projects as self-contained Linux executables.
